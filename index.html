@@ -18,7 +18,7 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            transition: background-color 0.25s ease, color 0.25s ease;
+            transition: background-color 0.7s ease, color 0.7s ease;
         }
 
         body.professional {
@@ -43,6 +43,7 @@
             width: 100%;
             height: 100%;
             object-fit: contain;
+            transition: filter 0.7s ease;
         }
 
         .email-btn {
@@ -52,7 +53,7 @@
             text-decoration: none;
             border-radius: 5px;
             border: 2px solid black;
-            transition: all 0.3s ease;
+            transition: background-color 0.7s ease, color 0.7s ease, border-color 0.7s ease;
         }
 
         .email-btn:hover {
@@ -82,6 +83,11 @@
             align-items: center;
             text-align: center;
             padding: 40px 20px 100px;
+            transition: opacity 0.4s ease;
+        }
+
+        .main-content.is-switching {
+            opacity: 0;
         }
 
         .title {
@@ -186,7 +192,7 @@
             background: white;
             border: 2px solid black;
             border-radius: 999px;
-            transition: background 0.25s ease, border-color 0.25s ease;
+            transition: background 0.7s ease, border-color 0.7s ease;
         }
 
         body.professional .life-toggle {
@@ -205,7 +211,7 @@
             background: transparent;
             color: black;
             cursor: pointer;
-            transition: background 0.2s ease, color 0.2s ease;
+            transition: background 0.4s ease, color 0.4s ease;
         }
 
         body.professional .life-toggle-btn {
@@ -238,6 +244,17 @@
 
         body.professional .life-toggle-btn:hover:not(.active) {
             background: #222;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            body,
+            .icon-link img,
+            .email-btn,
+            .main-content,
+            .life-toggle,
+            .life-toggle-btn {
+                transition: none;
+            }
         }
 
         /* Responsive design */
@@ -452,27 +469,60 @@
             }
         }
 
+        let lifeSwitching = false;
+
         function setLifeMode(mode) {
+            const isPersonal = mode === 'personal';
+            const currentlyPersonal = !document.body.classList.contains('professional');
+            if (lifeSwitching || isPersonal === currentlyPersonal) return;
+
             const personalPanel = document.getElementById('personalPanel');
             const professionalPanel = document.getElementById('professionalPanel');
             const personalToggle = document.getElementById('personalToggle');
             const professionalToggle = document.getElementById('professionalToggle');
             const pageTitle = document.getElementById('pageTitle');
-            const isPersonal = mode === 'personal';
+            const mainContent = document.querySelector('.main-content');
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const fadeMs = reduceMotion ? 0 : 400;
 
-            document.body.classList.toggle('professional', !isPersonal);
-
-            personalPanel.hidden = !isPersonal;
-            professionalPanel.hidden = isPersonal;
-
-            pageTitle.textContent = isPersonal
-                ? "priya ganguly's corner of the internet"
-                : "priya's shelf of trophies (professional wins)";
-
+            lifeSwitching = true;
             personalToggle.classList.toggle('active', isPersonal);
             professionalToggle.classList.toggle('active', !isPersonal);
             personalToggle.setAttribute('aria-pressed', String(isPersonal));
             professionalToggle.setAttribute('aria-pressed', String(!isPersonal));
+
+            const applySwap = () => {
+                document.body.classList.toggle('professional', !isPersonal);
+                personalPanel.hidden = !isPersonal;
+                professionalPanel.hidden = isPersonal;
+                pageTitle.textContent = isPersonal
+                    ? "priya ganguly's corner of the internet"
+                    : "priya's shelf of trophies (professional wins)";
+            };
+
+            if (reduceMotion) {
+                applySwap();
+                lifeSwitching = false;
+                return;
+            }
+
+            mainContent.classList.add('is-switching');
+            document.body.classList.toggle('professional', !isPersonal);
+
+            setTimeout(() => {
+                personalPanel.hidden = !isPersonal;
+                professionalPanel.hidden = isPersonal;
+                pageTitle.textContent = isPersonal
+                    ? "priya ganguly's corner of the internet"
+                    : "priya's shelf of trophies (professional wins)";
+
+                requestAnimationFrame(() => {
+                    mainContent.classList.remove('is-switching');
+                    setTimeout(() => {
+                        lifeSwitching = false;
+                    }, fadeMs);
+                });
+            }, fadeMs);
         }
     </script>
 </body>
