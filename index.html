@@ -174,7 +174,7 @@
         
         <div class="links-container">
             <div class="link-item dropdown">
-                <div class="dropdown-toggle" onclick="toggleDropdown()">
+                <div class="dropdown-toggle" onclick="toggleDropdown('songsDropdown', this)">
                     <span>current fave songs</span>
                     <span class="dropdown-arrow">▼</span>
                 </div>
@@ -262,13 +262,21 @@
             <div class="link-item">
                 background remover <a href="https://www.mainthing.social/transparent-images" target="_blank">site</a> <a href="https://www.tiktok.com/t/ZPF86TXdJ/" target="_blank">TikTok</a>
             </div>
+            <div class="link-item dropdown">
+                <div class="dropdown-toggle" onclick="toggleDropdown('gamesDropdown', this)">
+                    <span>games I'm playing right now</span>
+                    <span class="dropdown-arrow">▼</span>
+                </div>
+                <div class="dropdown-content" id="gamesDropdown">
+                </div>
+            </div>
         </div>
     </div>
 
     <script>
-        function toggleDropdown() {
-            const dropdown = document.getElementById('songsDropdown');
-            const arrow = document.querySelector('.dropdown-arrow');
+        function toggleDropdown(id, toggle) {
+            const dropdown = document.getElementById(id);
+            const arrow = toggle.querySelector('.dropdown-arrow');
             
             if (dropdown.classList.contains('show')) {
                 dropdown.classList.remove('show');
