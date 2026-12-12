@@ -60,7 +60,7 @@
             flex-direction: column;
             align-items: center;
             text-align: center;
-            padding: 40px 20px;
+            padding: 40px 20px 100px;
         }
 
         .title {
@@ -74,6 +74,17 @@
             flex-direction: column;
             gap: 30px;
             align-items: center;
+        }
+
+        .life-panel {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .life-panel[hidden] {
+            display: none;
         }
 
         .link-item {
@@ -142,6 +153,53 @@
             opacity: 0.7;
         }
 
+        .life-toggle {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 6px;
+            background: white;
+            border: 2px solid black;
+            border-radius: 999px;
+        }
+
+        .life-toggle-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border: none;
+            border-radius: 999px;
+            background: transparent;
+            color: black;
+            cursor: pointer;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .life-toggle-btn svg {
+            width: 22px;
+            height: 22px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .life-toggle-btn.active {
+            background: black;
+            color: white;
+        }
+
+        .life-toggle-btn:hover:not(.active) {
+            background: #f0f0f0;
+        }
+
         /* Responsive design */
         @media (max-width: 768px) {
             .title {
@@ -156,6 +214,11 @@
             .email-btn {
                 padding: 8px 16px;
                 font-size: 0.9rem;
+            }
+
+            .life-toggle {
+                right: 15px;
+                bottom: 15px;
             }
         }
     </style>
@@ -172,120 +235,167 @@
     <div class="main-content">
         <h1 class="title">priya ganguly's corner of the internet</h1>
         
-        <div class="links-container">
-            <div class="link-item dropdown">
-                <div class="dropdown-toggle" onclick="toggleDropdown('songsDropdown', this)">
-                    <span>current fave songs</span>
-                    <span class="dropdown-arrow">▼</span>
+        <div class="life-panel" id="personalPanel">
+            <div class="links-container">
+                <div class="link-item dropdown">
+                    <div class="dropdown-toggle" onclick="toggleDropdown('songsDropdown', this)">
+                        <span>current fave songs</span>
+                        <span class="dropdown-arrow">▼</span>
+                    </div>
+                    <div class="dropdown-content" id="songsDropdown">
+                        <div class="link-item">
+                            <a href="https://music.apple.com/us/album/get-well-soon/1399202539?i=1399202964" target="_blank">get well soon - Ariana Grande</a>
+                        </div>
+                        <div class="link-item">
+                            <a href="https://music.apple.com/us/album/someone2me/1655693490?i=1655693494" target="_blank">Someone2Me - Softcult</a>
+                        </div>
+                        <div class="link-item">
+                            <a href="https://music.apple.com/us/album/cowboy-like-me/1547315522?i=1547315997" target="_blank">cowboy like me - Taylor Swift</a>
+                        </div>
+                        <div class="link-item">
+                            <a href="https://music.apple.com/us/album/754/1804667345?i=1804667630" target="_blank">754 - Cece Natalie</a>
+                        </div>
+                        <div class="link-item">
+                            <a href="https://music.apple.com/us/album/revolving-door/1779319620?i=1779319626" target="_blank">Revolving door - Tate McRae</a>
+                        </div>
+                        <div class="link-item">
+                            <a href="https://music.apple.com/us/album/everytime/1399202539?i=1399202957" target="_blank">everytime - Ariana Grande</a>
+                        </div>
+                        <div class="link-item">
+                            <a href="https://music.apple.com/us/album/if-you-dont-know/6836766427?i=6836766776" target="_blank">If You Don't Know - 5 Seconds of Summer</a>
+                        </div>
+                        <div class="link-item">
+                            <a href="https://music.apple.com/us/album/uzumaki/1588421293?i=1588421420" target="_blank">Uzumaki - Softcult</a>
+                        </div>
+                        <div class="link-item">
+                            <a href="https://music.apple.com/us/album/melt/6814051110?i=6814051111" target="_blank">Melt - JT Foley</a>
+                        </div>
+                        <div class="link-item">
+                            <a href="https://music.apple.com/us/album/housewife/6822497770?i=6822497774" target="_blank">Housewife - Tate McRae</a>
+                        </div>
+                        <div class="link-item">
+                            <a href="https://music.apple.com/us/album/i-cant-handle-change/1736275327?i=1736275328" target="_blank">I Can't Handle Change - Roar</a>
+                        </div>
+                        <div class="link-item">
+                            <a href="https://music.apple.com/us/album/blackout/493083437?i=493083441" target="_blank">Blackout - Breathe Carolina</a>
+                        </div>
+                        <div class="link-item">
+                            <a href="https://music.apple.com/us/album/stop-calling-the-police-on-me/1535678169?i=1535678183" target="_blank">Stop Calling The Police On Me - Dreamer Isioma</a>
+                        </div>
+                        <div class="link-item">
+                            <a href="https://music.apple.com/us/album/drew-barrymore/1239977075?i=1239977716" target="_blank">Drew Barrymore - SZA</a>
+                        </div>
+                        <div class="link-item">
+                            <a href="https://music.apple.com/us/album/i-love-you-out-loud/1874859585?i=1874859586" target="_blank">I Love You Out Loud - Larissa Lambert</a>
+                        </div>
+                        <div class="link-item">
+                            <a href="https://music.apple.com/us/album/lovely/1804667345?i=1804667725" target="_blank">Lovely - Cece Natalie</a>
+                        </div>
+                        <div class="link-item">
+                            <a href="https://music.apple.com/us/album/oh-darling-feat-cady-groves/488934750?i=488934756" target="_blank">Oh Darling - Plug In Stereo</a>
+                        </div>
+                        <div class="link-item">
+                            <a href="https://music.apple.com/us/album/habits-of-creatures/6781767022?i=6781767025" target="_blank">Habits of Creatures - Carly Rae Jepsen</a>
+                        </div>
+                        <div class="link-item">
+                            <a href="https://music.apple.com/us/album/both-of-us/6819987379?i=6819987380" target="_blank">both of us - Rosalie Hoffman</a>
+                        </div>
+                        <div class="link-item">
+                            <a href="https://music.apple.com/us/album/rocks-for-brains/6816419793?i=6816419794" target="_blank">Rocks for Brains - Tenci</a>
+                        </div>
+                        <div class="link-item">
+                            <a href="https://music.apple.com/us/album/here-you-come-there-you-go/6827357170?i=6827357438" target="_blank">Here You Come, There You Go - Gracie Abrams</a>
+                        </div>
+                    </div>
                 </div>
-                <div class="dropdown-content" id="songsDropdown">
-                    <div class="link-item">
-                        <a href="https://music.apple.com/us/album/get-well-soon/1399202539?i=1399202964" target="_blank">get well soon - Ariana Grande</a>
-                    </div>
-                    <div class="link-item">
-                        <a href="https://music.apple.com/us/album/someone2me/1655693490?i=1655693494" target="_blank">Someone2Me - Softcult</a>
-                    </div>
-                    <div class="link-item">
-                        <a href="https://music.apple.com/us/album/cowboy-like-me/1547315522?i=1547315997" target="_blank">cowboy like me - Taylor Swift</a>
-                    </div>
-                    <div class="link-item">
-                        <a href="https://music.apple.com/us/album/754/1804667345?i=1804667630" target="_blank">754 - Cece Natalie</a>
-                    </div>
-                    <div class="link-item">
-                        <a href="https://music.apple.com/us/album/revolving-door/1779319620?i=1779319626" target="_blank">Revolving door - Tate McRae</a>
-                    </div>
-                    <div class="link-item">
-                        <a href="https://music.apple.com/us/album/everytime/1399202539?i=1399202957" target="_blank">everytime - Ariana Grande</a>
-                    </div>
-                    <div class="link-item">
-                        <a href="https://music.apple.com/us/album/if-you-dont-know/6836766427?i=6836766776" target="_blank">If You Don't Know - 5 Seconds of Summer</a>
-                    </div>
-                    <div class="link-item">
-                        <a href="https://music.apple.com/us/album/uzumaki/1588421293?i=1588421420" target="_blank">Uzumaki - Softcult</a>
-                    </div>
-                    <div class="link-item">
-                        <a href="https://music.apple.com/us/album/melt/6814051110?i=6814051111" target="_blank">Melt - JT Foley</a>
-                    </div>
-                    <div class="link-item">
-                        <a href="https://music.apple.com/us/album/housewife/6822497770?i=6822497774" target="_blank">Housewife - Tate McRae</a>
-                    </div>
-                    <div class="link-item">
-                        <a href="https://music.apple.com/us/album/i-cant-handle-change/1736275327?i=1736275328" target="_blank">I Can't Handle Change - Roar</a>
-                    </div>
-                    <div class="link-item">
-                        <a href="https://music.apple.com/us/album/blackout/493083437?i=493083441" target="_blank">Blackout - Breathe Carolina</a>
-                    </div>
-                    <div class="link-item">
-                        <a href="https://music.apple.com/us/album/stop-calling-the-police-on-me/1535678169?i=1535678183" target="_blank">Stop Calling The Police On Me - Dreamer Isioma</a>
-                    </div>
-                    <div class="link-item">
-                        <a href="https://music.apple.com/us/album/drew-barrymore/1239977075?i=1239977716" target="_blank">Drew Barrymore - SZA</a>
-                    </div>
-                    <div class="link-item">
-                        <a href="https://music.apple.com/us/album/i-love-you-out-loud/1874859585?i=1874859586" target="_blank">I Love You Out Loud - Larissa Lambert</a>
-                    </div>
-                    <div class="link-item">
-                        <a href="https://music.apple.com/us/album/lovely/1804667345?i=1804667725" target="_blank">Lovely - Cece Natalie</a>
-                    </div>
-                    <div class="link-item">
-                        <a href="https://music.apple.com/us/album/oh-darling-feat-cady-groves/488934750?i=488934756" target="_blank">Oh Darling - Plug In Stereo</a>
-                    </div>
-                    <div class="link-item">
-                        <a href="https://music.apple.com/us/album/habits-of-creatures/6781767022?i=6781767025" target="_blank">Habits of Creatures - Carly Rae Jepsen</a>
-                    </div>
-                    <div class="link-item">
-                        <a href="https://music.apple.com/us/album/both-of-us/6819987379?i=6819987380" target="_blank">both of us - Rosalie Hoffman</a>
-                    </div>
-                    <div class="link-item">
-                        <a href="https://music.apple.com/us/album/rocks-for-brains/6816419793?i=6816419794" target="_blank">Rocks for Brains - Tenci</a>
-                    </div>
-                    <div class="link-item">
-                        <a href="https://music.apple.com/us/album/here-you-come-there-you-go/6827357170?i=6827357438" target="_blank">Here You Come, There You Go - Gracie Abrams</a>
-                    </div>
+                <div class="link-item">
+                    <a href="https://medium.com/@prtwoa" target="_blank">some writings</a>
                 </div>
-            </div>
-             <div class="link-item">
-                <a href="https://medium.com/@prtwoa" target="_blank">some writings</a>
-            </div>
-            <div class="link-item">
-                <a href="https://www.corner.inc/priya?sid=9a741e62-2eaa-4a89-8df9-ab412a396cc1" target="_blank">my corner of the apple maps world</a>
-            </div>
-            <div class="link-item">
-                <a href="https://www.instagram.com/p/DOQ1GBpikvx/" target="_blank">the og ai wearable</a>
-            </div>
-            <div class="link-item">
-                <a href="https://consumed.today/" target="_blank">some person who documents daily food and music</a>
-            </div>
-            <div class="link-item">
-                <a href="https://socialbypriya.substack.com/?utm_campaign=profile_chips" target="_blank">some writings (professional)</a>
-            </div>
-            <div class="link-item">
-                background remover <a href="https://www.mainthing.social/transparent-images" target="_blank">site</a> <a href="https://www.tiktok.com/t/ZPF86TXdJ/" target="_blank">TikTok</a>
-            </div>
-            <div class="link-item dropdown">
-                <div class="dropdown-toggle" onclick="toggleDropdown('gamesDropdown', this)">
-                    <span>games I'm playing right now</span>
-                    <span class="dropdown-arrow">▼</span>
+                <div class="link-item">
+                    <a href="https://www.corner.inc/priya?sid=9a741e62-2eaa-4a89-8df9-ab412a396cc1" target="_blank">my corner of the apple maps world</a>
                 </div>
-                <div class="dropdown-content" id="gamesDropdown">
-                    <div class="link-item">
-                        <a href="https://krillion.io" target="_blank">Krillion</a>
+                <div class="link-item">
+                    <a href="https://www.instagram.com/p/DOQ1GBpikvx/" target="_blank">the og ai wearable</a>
+                </div>
+                <div class="link-item">
+                    <a href="https://consumed.today/" target="_blank">some person who documents daily food and music</a>
+                </div>
+                <div class="link-item">
+                    <a href="https://socialbypriya.substack.com/?utm_campaign=profile_chips" target="_blank">some writings (professional)</a>
+                </div>
+                <div class="link-item">
+                    background remover <a href="https://www.mainthing.social/transparent-images" target="_blank">site</a> <a href="https://www.tiktok.com/t/ZPF86TXdJ/" target="_blank">TikTok</a>
+                </div>
+                <div class="link-item dropdown">
+                    <div class="dropdown-toggle" onclick="toggleDropdown('gamesDropdown', this)">
+                        <span>games I'm playing right now</span>
+                        <span class="dropdown-arrow">▼</span>
                     </div>
-                    <div class="link-item">
-                        <a href="https://www.nytimes.com/games/wordle/index.html" target="_blank">Wordle</a>
-                    </div>
-                    <div class="link-item">
-                        <a href="https://unkrillion.co" target="_blank">Unkrillion</a>
-                    </div>
-                    <div class="link-item">
-                        <a href="https://www.linkedin.com" target="_blank">LinkedIn</a>
-                    </div>
-                    <div class="link-item">
-                        <a href="https://www.minutecryptic.com" target="_blank">Minute Cryptic</a>
+                    <div class="dropdown-content" id="gamesDropdown">
+                        <div class="link-item">
+                            <a href="https://krillion.io" target="_blank">Krillion</a>
+                        </div>
+                        <div class="link-item">
+                            <a href="https://www.nytimes.com/games/wordle/index.html" target="_blank">Wordle</a>
+                        </div>
+                        <div class="link-item">
+                            <a href="https://unkrillion.co" target="_blank">Unkrillion</a>
+                        </div>
+                        <div class="link-item">
+                            <a href="https://www.linkedin.com" target="_blank">LinkedIn</a>
+                        </div>
+                        <div class="link-item">
+                            <a href="https://www.minutecryptic.com" target="_blank">Minute Cryptic</a>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
+
+        <div class="life-panel" id="professionalPanel" hidden>
+            <div class="links-container">
+                <div class="link-item">
+                    <a href="https://socialbypriya.substack.com/?utm_campaign=profile_chips" target="_blank">some writings</a>
+                </div>
+                <div class="link-item">
+                    <a href="https://www.linkedin.com" target="_blank">LinkedIn</a>
+                </div>
+                <div class="link-item">
+                    <a href="https://mainthing.social" target="_blank">Main Thing</a>
+                </div>
+                <div class="link-item">
+                    background remover <a href="https://www.mainthing.social/transparent-images" target="_blank">site</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="life-toggle" role="group" aria-label="personal or professional life">
+        <button
+            type="button"
+            class="life-toggle-btn active"
+            id="personalToggle"
+            aria-label="personal life"
+            aria-pressed="true"
+            onclick="setLifeMode('personal')"
+        >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 16c-2.2 0-4-1.6-4-3.5S4.8 9 7 9c.4-2.3 2.4-4 4.8-4 2.2 0 4.1 1.4 4.7 3.4.3-.1.6-.2 1-.2 1.9 0 3.5 1.6 3.5 3.5S19.4 15 17.5 15H7z"/>
+            </svg>
+        </button>
+        <button
+            type="button"
+            class="life-toggle-btn"
+            id="professionalToggle"
+            aria-label="professional life"
+            aria-pressed="false"
+            onclick="setLifeMode('professional')"
+        >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="12" rx="1.5"/>
+                <path d="M8 21h8M12 17v4"/>
+            </svg>
+        </button>
     </div>
 
     <script>
@@ -300,6 +410,22 @@
                 dropdown.classList.add('show');
                 arrow.classList.add('open');
             }
+        }
+
+        function setLifeMode(mode) {
+            const personalPanel = document.getElementById('personalPanel');
+            const professionalPanel = document.getElementById('professionalPanel');
+            const personalToggle = document.getElementById('personalToggle');
+            const professionalToggle = document.getElementById('professionalToggle');
+            const isPersonal = mode === 'personal';
+
+            personalPanel.hidden = !isPersonal;
+            professionalPanel.hidden = isPersonal;
+
+            personalToggle.classList.toggle('active', isPersonal);
+            professionalToggle.classList.toggle('active', !isPersonal);
+            personalToggle.setAttribute('aria-pressed', String(isPersonal));
+            professionalToggle.setAttribute('aria-pressed', String(!isPersonal));
         }
     </script>
 </body>
