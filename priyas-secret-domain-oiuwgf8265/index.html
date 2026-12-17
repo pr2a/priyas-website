@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex,nofollow">
+    <title>shh</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0b0b0d;
+            color: #f4f4f4;
+            min-height: 100vh;
+        }
+
+        .hub {
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 28px 20px 48px;
+        }
+
+        .hub-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .hub-top a {
+            color: #f4f4f4;
+            text-decoration: underline;
+        }
+
+        .hub h1 {
+            font-size: 1.5rem;
+            font-weight: normal;
+        }
+
+        .rooms {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .room-btn {
+            min-height: 120px;
+            border: 1px solid #333;
+            border-radius: 18px;
+            background: #16161a;
+            color: inherit;
+            text-align: left;
+            padding: 20px;
+            cursor: pointer;
+            font: inherit;
+        }
+
+        .room-btn:hover,
+        .room-btn.active {
+            border-color: #fff;
+        }
+
+        .room-btn span {
+            display: block;
+            font-size: 0.85rem;
+            color: #aaa;
+            margin-bottom: 8px;
+        }
+
+        .stage-wrap {
+            margin-top: 20px;
+            min-height: 560px;
+            border: 1px solid #2a2a30;
+            border-radius: 22px;
+            overflow: hidden;
+            background: #101014;
+            position: relative;
+        }
+
+        .scene {
+            display: none;
+            min-height: 560px;
+            padding: 18px;
+        }
+
+        .scene.active {
+            display: block;
+        }
+
+        .scene-head {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            align-items: baseline;
+            margin-bottom: 14px;
+        }
+
+        .scene-head h2 {
+            font-size: 1.15rem;
+            font-weight: normal;
+        }
+
+        .hint {
+            color: #9a9aa2;
+            font-size: 0.9rem;
+        }
+
+        /* House of mirrors */
+        .mirror-hall {
+            position: relative;
+            height: 470px;
+            border-radius: 16px;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 50% 0%, #2a2a38 0%, #101014 55%, #09090b 100%);
+            perspective: 900px;
+        }
+
+        .hall-floor {
+            position: absolute;
+            left: -20%;
+            right: -20%;
+            bottom: 0;
+            height: 46%;
+            background: linear-gradient(#1b1b22, #0a0a0c);
+            transform: rotateX(62deg);
+            transform-origin: bottom;
+        }
+
+        .walker {
+            position: absolute;
+            left: 50%;
+            bottom: 42px;
+            width: 42px;
+            height: 78px;
+            margin-left: -21px;
+            z-index: 8;
+            transform-origin: 50% 100%;
+            transition: transform 0.18s ease;
+        }
+
+        .walker .head {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #f3d2b3;
+            margin: 0 auto 4px;
+        }
+
+        .walker .body {
+            width: 28px;
+            height: 34px;
+            margin: 0 auto;
+            border-radius: 10px 10px 6px 6px;
+            background: #ff69b4;
+        }
+
+        .walker .legs {
+            width: 22px;
+            height: 16px;
+            margin: 2px auto 0;
+            border-left: 6px solid #eee;
+            border-right: 6px solid #eee;
+        }
+
+        .mirror {
+            position: absolute;
+            width: 118px;
+            height: 168px;
+            border: 8px solid #c9c9d4;
+            border-radius: 10px;
+            background:
+                linear-gradient(135deg, rgba(255,255,255,0.55), rgba(160,180,210,0.18) 42%, rgba(255,255,255,0.08)),
+                repeating-linear-gradient(90deg, #8fa0b8 0 8px, #dfe6ef 8px 16px);
+            box-shadow: 0 0 0 2px #7a7a86, 12px 18px 30px rgba(0,0,0,0.45);
+            color: #111;
+            cursor: pointer;
+            transform-origin: center bottom;
+            overflow: hidden;
+        }
+
+        .mirror::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.55) 48%, transparent 62%);
+            transform: translateX(-40%);
+            animation: shine 3.6s ease-in-out infinite;
+        }
+
+        @keyframes shine {
+            0%, 40% { transform: translateX(-70%); }
+            70%, 100% { transform: translateX(70%); }
+        }
+
+        .mirror .label {
+            position: absolute;
+            left: 8px;
+            right: 8px;
+            bottom: 8px;
+            z-index: 2;
+            font-size: 0.72rem;
+            line-height: 1.25;
+            background: rgba(255,255,255,0.78);
+            padding: 6px;
+            border-radius: 6px;
+        }
+
+        .mirror.near {
+            outline: 3px solid #ff69b4;
+        }
+
+        .walk-controls {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+
+        .walk-controls button,
+        .mini-btn {
+            border: 1px solid #555;
+            background: #1c1c22;
+            color: #fff;
+            border-radius: 999px;
+            padding: 8px 14px;
+            cursor: pointer;
+            font: inherit;
+        }
+
+        /* Instagram grid */
+        .phone {
+            width: min(360px, 100%);
+            margin: 0 auto;
+            background: #000;
+            border: 8px solid #222;
+            border-radius: 28px;
+            overflow: hidden;
+        }
+
+        .ig-bar {
+            padding: 12px 14px 8px;
+            border-bottom: 1px solid #222;
+        }
+
+        .ig-bar strong {
+            font-size: 1rem;
+        }
+
+        .ig-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+            background: #111;
+        }
+
+        .ig-tile {
+            aspect-ratio: 1;
+            border: 0;
+            cursor: pointer;
+            color: #fff;
+            font: inherit;
+            font-size: 0.72rem;
+            padding: 8px;
+            text-align: left;
+            display: flex;
+            align-items: flex-end;
+        }
+
+        /* Stage */
+        .theater {
+            position: relative;
+            height: 470px;
+            border-radius: 16px;
+            overflow: hidden;
+            background: linear-gradient(#1a1020, #09070c 48%, #1a120c);
+        }
+
+        .curtain {
+            position: absolute;
+            top: 0;
+            bottom: 28%;
+            width: 18%;
+            background: repeating-linear-gradient(90deg, #6b1230, #8d1a40 18px, #5a0e28 36px);
+            z-index: 2;
+        }
+
+        .curtain.left { left: 0; }
+        .curtain.right { right: 0; }
+
+        .spot {
+            position: absolute;
+            top: 0;
+            width: 180px;
+            height: 260px;
+            background: linear-gradient(180deg, rgba(255, 236, 170, 0.55), transparent);
+            clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%);
+            opacity: 0.25;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            pointer-events: none;
+        }
+
+        .spot.on { opacity: 0.95; }
+
+        .stage-floor {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 34%;
+            background: linear-gradient(#3a2416, #1d120c);
+        }
+
+        .prop {
+            position: absolute;
+            border: 0;
+            background: transparent;
+            color: #fff;
+            cursor: pointer;
+            font: inherit;
+            z-index: 3;
+        }
+
+        .prop .shape {
+            display: block;
+            margin: 0 auto 6px;
+        }
+
+        .mic .shape {
+            width: 18px;
+            height: 46px;
+            border-radius: 10px;
+            background: #ddd;
+            box-shadow: 0 10px 0 -4px #888;
+        }
+
+        .podium .shape {
+            width: 54px;
+            height: 70px;
+            background: #5b3a22;
+            clip-path: polygon(12% 0, 88% 0, 100% 100%, 0 100%);
+        }
+
+        .booth .shape {
+            width: 78px;
+            height: 52px;
+            background: #2a6adf;
+            border-radius: 8px;
+        }
+
+        .apple .shape {
+            width: 42px;
+            height: 42px;
+            background: #d9d9de;
+            border-radius: 12px;
+        }
+
+        .chair .shape {
+            width: 34px;
+            height: 40px;
+            border-radius: 8px 8px 4px 4px;
+            background: #c9a36a;
+        }
+
+        /* Apps */
+        .home-screen {
+            width: min(360px, 100%);
+            margin: 0 auto;
+            min-height: 470px;
+            border-radius: 28px;
+            padding: 28px 18px 18px;
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.08), transparent 30%),
+                linear-gradient(160deg, #355c7d, #6c5b7b 45%, #c06c84);
+        }
+
+        .apps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px 10px;
+        }
+
+        .app-icon {
+            border: 0;
+            background: transparent;
+            color: #fff;
+            cursor: pointer;
+            font: inherit;
+        }
+
+        .app-icon .glyph {
+            width: 58px;
+            height: 58px;
+            border-radius: 16px;
+            margin: 0 auto 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            background: #111;
+        }
+
+        .app-icon span {
+            display: block;
+            font-size: 0.7rem;
+            text-align: center;
+        }
+
+        .overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.62);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 20;
+        }
+
+        .overlay.open {
+            display: flex;
+        }
+
+        .card {
+            width: min(420px, 100%);
+            background: #17171c;
+            border: 1px solid #3a3a44;
+            border-radius: 16px;
+            padding: 18px;
+        }
+
+        .card h3 {
+            font-size: 1.15rem;
+            font-weight: normal;
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            color: #d0d0d6;
+            line-height: 1.45;
+            margin-bottom: 12px;
+        }
+
+        .card a {
+            color: #ff9ad0;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 700px) {
+            .rooms {
+                grid-template-columns: 1fr;
+            }
+
+            .scene,
+            .stage-wrap {
+                min-height: 620px;
+            }
+
+            .mirror {
+                width: 92px;
+                height: 132px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hub">
+        <div class="hub-top">
+            <h1>secret rooms</h1>
+            <a href="../">back to the corner</a>
+        </div>
+
+        <div class="rooms" role="tablist" aria-label="secret rooms">
+            <button class="room-btn active" data-room="events" type="button">
+                <span>events</span>
+                walk a house of mirrors
+            </button>
+            <button class="room-btn" data-room="socials" type="button">
+                <span>socials</span>
+                tap the grid
+            </button>
+            <button class="room-btn" data-room="talks" type="button">
+                <span>talks / conferences</span>
+                click the stage props
+            </button>
+            <button class="room-btn" data-room="features" type="button">
+                <span>online features</span>
+                open the mini apps
+            </button>
+        </div>
+
+        <div class="stage-wrap">
+            <section class="scene active" id="eventsScene">
+                <div class="scene-head">
+                    <h2>house of mirrors</h2>
+                    <p class="hint">arrows / wasd to walk · tap a nearby mirror</p>
+                </div>
+                <div class="mirror-hall" id="mirrorHall">
+                    <div class="hall-floor"></div>
+                    <button class="mirror" data-item="apple" style="left: 8%; top: 38px; transform: rotate(-8deg) scale(0.86);"><span class="label">creators in union square</span></button>
+                    <button class="mirror" data-item="today" style="right: 10%; top: 70px; transform: rotate(7deg) scale(0.9);"><span class="label">today at apple</span></button>
+                    <button class="mirror" data-item="galentines" style="left: 18%; top: 150px; transform: rotate(-4deg);"><span class="label">galentine’s with maker’s market</span></button>
+                    <button class="mirror" data-item="southbay" style="right: 16%; top: 168px; transform: rotate(5deg);"><span class="label">largest south bay meetup</span></button>
+                    <button class="mirror" data-item="dinner" style="left: 10%; top: 250px; transform: rotate(-6deg) scale(1.04);"><span class="label">private dinner in palo alto</span></button>
+                    <button class="mirror" data-item="techweek" style="right: 8%; top: 268px; transform: rotate(6deg) scale(1.05);"><span class="label">sf tech week founders night</span></button>
+                    <button class="mirror" data-item="summit" style="left: 38%; top: 210px; transform: scale(0.8);"><span class="label">creator summit, south bay</span></button>
+                    <div class="walker" id="walker" aria-hidden="true">
+                        <div class="head"></div>
+                        <div class="body"></div>
+                        <div class="legs"></div>
+                    </div>
+                </div>
+                <div class="walk-controls">
+                    <button type="button" data-dir="left">left</button>
+                    <button type="button" data-dir="right">right</button>
+                    <button type="button" data-dir="up">closer</button>
+                    <button type="button" data-dir="down">back</button>
+                </div>
+            </section>
+
+            <section class="scene" id="socialsScene">
+                <div class="scene-head">
+                    <h2>socials</h2>
+                    <p class="hint">tap a square to open it</p>
+                </div>
+                <div class="phone">
+                    <div class="ig-bar">
+                        <strong>priya</strong>
+                        <div class="hint">grid</div>
+                    </div>
+                    <div class="ig-grid">
+                        <button class="ig-tile" data-item="linkedin" style="background:#0a66c2;">linkedin</button>
+                        <button class="ig-tile" data-item="substack" style="background:#ff6719;">substack</button>
+                        <button class="ig-tile" data-item="medium" style="background:#222;">medium</button>
+                        <button class="ig-tile" data-item="tiktok" style="background:#111;">tiktok</button>
+                        <button class="ig-tile" data-item="instagram" style="background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af);">instagram</button>
+                        <button class="ig-tile" data-item="mainthing" style="background:#111; color:#fff;">main thing</button>
+                        <button class="ig-tile" data-item="casestudies" style="background:#2a2a30;">case studies</button>
+                        <button class="ig-tile" data-item="blog" style="background:#3d4f3a;">blog</button>
+                        <button class="ig-tile" data-item="corner" style="background:#33415c;">apple maps corner</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="scene" id="talksScene">
+                <div class="scene-head">
+                    <h2>the stage</h2>
+                    <p class="hint">move over a prop, then click it</p>
+                </div>
+                <div class="theater" id="theater">
+                    <div class="curtain left"></div>
+                    <div class="curtain right"></div>
+                    <div class="spot" id="spotA" style="left: 22%;"></div>
+                    <div class="spot" id="spotB" style="left: 42%;"></div>
+                    <div class="spot" id="spotC" style="left: 62%;"></div>
+                    <div class="stage-floor"></div>
+                    <button class="prop mic" data-item="luma" style="left: 28%; bottom: 22%;">
+                        <span class="shape"></span>
+                        mic
+                    </button>
+                    <button class="prop podium" data-item="panel" style="left: 44%; bottom: 20%;">
+                        <span class="shape"></span>
+                        podium
+                    </button>
+                    <button class="prop chair" data-item="techweek-panel" style="left: 58%; bottom: 22%;">
+                        <span class="shape"></span>
+                        hot seat
+                    </button>
+                    <button class="prop booth" data-item="websummit" style="left: 70%; bottom: 24%;">
+                        <span class="shape"></span>
+                        booth
+                    </button>
+                    <button class="prop apple" data-item="today-talk" style="left: 36%; bottom: 34%;">
+                        <span class="shape"></span>
+                        apple
+                    </button>
+                </div>
+            </section>
+
+            <section class="scene" id="featuresScene">
+                <div class="scene-head">
+                    <h2>mini apps</h2>
+                    <p class="hint">open an icon</p>
+                </div>
+                <div class="home-screen">
+                    <div class="apps">
+                        <button class="app-icon" data-item="mainthing-app" type="button">
+                            <span class="glyph" style="background:#111;">mt</span>
+                            <span>main thing</span>
+                        </button>
+                        <button class="app-icon" data-item="patterns" type="button">
+                            <span class="glyph" style="background:#2d6a4f;">pat</span>
+                            <span>patterns</span>
+                        </button>
+                        <button class="app-icon" data-item="abn" type="button">
+                            <span class="glyph" style="background:#1d3557;">abn</span>
+                            <span>abn lab</span>
+                        </button>
+                        <button class="app-icon" data-item="bg" type="button">
+                            <span class="glyph" style="background:#fff; color:#111;">bg</span>
+                            <span>bg remover</span>
+                        </button>
+                        <button class="app-icon" data-item="writings" type="button">
+                            <span class="glyph" style="background:#ff6719;">write</span>
+                            <span>writings</span>
+                        </button>
+                        <button class="app-icon" data-item="features-blog" type="button">
+                            <span class="glyph" style="background:#3d4f3a;">blog</span>
+                            <span>blog</span>
+                        </button>
+                        <button class="app-icon" data-item="consumed" type="button">
+                            <span class="glyph" style="background:#111;">eat</span>
+                            <span>consumed</span>
+                        </button>
+                        <button class="app-icon" data-item="features-cases" type="button">
+                            <span class="glyph" style="background:#6c5b7b;">win</span>
+                            <span>wins</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="overlayTitle">
+                <div class="card">
+                    <h3 id="overlayTitle"></h3>
+                    <p id="overlayBody"></p>
+                    <div class="card-actions">
+                        <a id="overlayLink" href="#" target="_blank" rel="noreferrer">open</a>
+                        <button class="mini-btn" type="button" id="overlayClose">close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const ITEMS = {
+            apple: {
+                title: "Creators in Union Square",
+                body: "main thing co-hosted a creator event with Apple. 6% of applicants were invited.",
+                href: "https://mainthing.social/casestudies"
+            },
+            today: {
+                title: "Today at Apple",
+                body: "A San Francisco session on using iPad and Mac design tools to scale creative careers.",
+                href: "https://www.linkedin.com/posts/priyaganguly_i-am-very-excited-to-announce-that-my-company-activity-7463664911060140032-LvYY"
+            },
+            galentines: {
+                title: "Galentine’s with Maker’s Market",
+                body: "Brand partnership night. Every attendee posted from the event.",
+                href: "https://mainthing.social/casestudies"
+            },
+            southbay: {
+                title: "The largest meetup in the South Bay",
+                body: "Creators from across the region. Many left with long-term friendships.",
+                href: "https://mainthing.social/casestudies"
+            },
+            dinner: {
+                title: "A private dinner in Palo Alto",
+                body: "Invitation only. A 650k+ creator and a VidCon team member were at the table.",
+                href: "https://mainthing.social/casestudies"
+            },
+            techweek: {
+                title: "SF Tech Week founders night",
+                body: "Hosted with Durva Mathure: mixer, short panel, and a live hot seat.",
+                href: "https://www.linkedin.com/posts/priyaganguly_founders-im-hosting-an-event-for-you-at-activity-7511496572405239808-JtVk"
+            },
+            summit: {
+                title: "Creator Summit, South Bay",
+                body: "Upcoming. Partners include Seeed Studio, Global AI Campus, and PilotCity.",
+                href: "https://mainthing.social/casestudies"
+            },
+            linkedin: {
+                title: "LinkedIn",
+                body: "Priya Ganguly · founder main thing",
+                href: "https://www.linkedin.com/in/priyaganguly"
+            },
+            substack: {
+                title: "Substack",
+                body: "brand, marketing, and technical breakdowns",
+                href: "https://socialbypriya.substack.com/"
+            },
+            medium: {
+                title: "Medium",
+                body: "some writings",
+                href: "https://medium.com/@prtwoa"
+            },
+            tiktok: {
+                title: "TikTok",
+                body: "background remover clip",
+                href: "https://www.tiktok.com/t/ZPF86TXdJ/"
+            },
+            instagram: {
+                title: "Instagram",
+                body: "the og ai wearable",
+                href: "https://www.instagram.com/p/DOQ1GBpikvx/"
+            },
+            mainthing: {
+                title: "main thing",
+                body: "growth decisions from your online presence",
+                href: "https://mainthing.social"
+            },
+            casestudies: {
+                title: "case studies",
+                body: "what we build with creators",
+                href: "https://mainthing.social/casestudies"
+            },
+            blog: {
+                title: "blog",
+                body: "notes on content that converts traffic",
+                href: "https://mainthing.social/blog"
+            },
+            corner: {
+                title: "apple maps corner",
+                body: "my corner of the apple maps world",
+                href: "https://www.corner.inc/priya?sid=9a741e62-2eaa-4a89-8df9-ab412a396cc1"
+            },
+            luma: {
+                title: "2026 social media predictions",
+                body: "Talk with Grace Ling for Design Buddies: algorithms, virality, brands, and multi-platform strategy.",
+                href: "https://luma.com/socialmedia"
+            },
+            panel: {
+                title: "building in public panel",
+                body: "Panel on building in public, personal branding, and social media.",
+                href: "https://www.linkedin.com/posts/priyaganguly_ill-be-speaking-on-a-panel-about-building-activity-7447109073650737152-jJzU"
+            },
+            "techweek-panel": {
+                title: "Creating Content That Converts",
+                body: "SF Tech Week panel + hot seat with Grace Ling, Julia Pintar, Sarina Campanella, and Vidya Narayanan.",
+                href: "https://www.linkedin.com/posts/priyaganguly_my-first-sf-tech-week-event-is-today-and-activity-7513651618744041472-g5mB"
+            },
+            websummit: {
+                title: "Web Summit 2026",
+                body: "Booth in Vancouver representing creators, the creator economy, and creators who start businesses.",
+                href: "https://www.linkedin.com/posts/priyaganguly_im-gonna-be-boothing-at-web-summit-this-year-activity-7420519097836134400-x_VV"
+            },
+            "today-talk": {
+                title: "Today at Apple session",
+                body: "Hosted session on design tools and creator careers in San Francisco.",
+                href: "https://www.linkedin.com/posts/priyaganguly_loved-hosting-my-first-main-thing-event-with-activity-7470219554590326784-mPzn"
+            },
+            "mainthing-app": {
+                title: "main thing",
+                body: "Pattern recognition, A/B testing, MCP, and attribution for organic content.",
+                href: "https://mainthing.social"
+            },
+            patterns: {
+                title: "patterns",
+                body: "What your best posts have in common.",
+                href: "https://mainthing.social/patterns"
+            },
+            abn: {
+                title: "ABn Lab",
+                body: "Test up to 20 variations of the same video on TikTok.",
+                href: "https://www.linkedin.com/posts/priyaganguly_main-things-abn-lab-test-up-to-20-variations-activity-7528613388193746944-SslL"
+            },
+            bg: {
+                title: "background remover",
+                body: "transparent images",
+                href: "https://www.mainthing.social/transparent-images"
+            },
+            writings: {
+                title: "brand, marketing, and technical breakdowns",
+                body: "Substack",
+                href: "https://socialbypriya.substack.com/"
+            },
+            "features-blog": {
+                title: "main thing blog",
+                body: "Short reads on clicks, attribution, and selling through content.",
+                href: "https://mainthing.social/blog"
+            },
+            consumed: {
+                title: "consumed.today",
+                body: "some person who documents daily food and music",
+                href: "https://consumed.today/"
+            },
+            "features-cases": {
+                title: "case studies",
+                body: "outcomes, partnerships, and rooms main thing hosts.",
+                href: "https://mainthing.social/casestudies"
+            }
+        };
+
+        const overlay = document.getElementById("overlay");
+        const overlayTitle = document.getElementById("overlayTitle");
+        const overlayBody = document.getElementById("overlayBody");
+        const overlayLink = document.getElementById("overlayLink");
+
+        function openItem(id) {
+            const item = ITEMS[id];
+            if (!item) return;
+            overlayTitle.textContent = item.title;
+            overlayBody.textContent = item.body;
+            overlayLink.href = item.href;
+            overlay.classList.add("open");
+        }
+
+        function closeOverlay() {
+            overlay.classList.remove("open");
+        }
+
+        document.getElementById("overlayClose").addEventListener("click", closeOverlay);
+        overlay.addEventListener("click", (event) => {
+            if (event.target === overlay) closeOverlay();
+        });
+
+        document.querySelectorAll("[data-item]").forEach((el) => {
+            el.addEventListener("click", () => openItem(el.dataset.item));
+        });
+
+        const rooms = document.querySelectorAll(".room-btn");
+        const scenes = {
+            events: document.getElementById("eventsScene"),
+            socials: document.getElementById("socialsScene"),
+            talks: document.getElementById("talksScene"),
+            features: document.getElementById("featuresScene")
+        };
+
+        rooms.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                rooms.forEach((other) => other.classList.toggle("active", other === btn));
+                Object.entries(scenes).forEach(([key, scene]) => {
+                    scene.classList.toggle("active", key === btn.dataset.room);
+                });
+            });
+        });
+
+        const walker = document.getElementById("walker");
+        const hall = document.getElementById("mirrorHall");
+        let x = 50;
+        let depth = 0;
+
+        function clamp(value, min, max) {
+            return Math.max(min, Math.min(max, value));
+        }
+
+        function renderWalker() {
+            const scale = 0.82 + depth * 0.28;
+            walker.style.transform = `translateX(${(x - 50) * 3.2}px) scale(${scale})`;
+            document.querySelectorAll(".mirror").forEach((mirror) => {
+                const rect = mirror.getBoundingClientRect();
+                const hallRect = hall.getBoundingClientRect();
+                const mirrorX = ((rect.left + rect.width / 2) - hallRect.left) / hallRect.width * 100;
+                mirror.classList.toggle("near", Math.abs(mirrorX - x) < 18 && depth > 0.25);
+            });
+        }
+
+        function move(dir) {
+            if (dir === "left") x = clamp(x - 8, 12, 88);
+            if (dir === "right") x = clamp(x + 8, 12, 88);
+            if (dir === "up") depth = clamp(depth + 0.18, 0, 1);
+            if (dir === "down") depth = clamp(depth - 0.18, 0, 1);
+            renderWalker();
+        }
+
+        document.querySelectorAll("[data-dir]").forEach((btn) => {
+            btn.addEventListener("click", () => move(btn.dataset.dir));
+        });
+
+        window.addEventListener("keydown", (event) => {
+            if (!scenes.events.classList.contains("active")) return;
+            const map = {
+                ArrowLeft: "left",
+                a: "left",
+                ArrowRight: "right",
+                d: "right",
+                ArrowUp: "up",
+                w: "up",
+                ArrowDown: "down",
+                s: "down"
+            };
+            if (map[event.key]) {
+                event.preventDefault();
+                move(map[event.key]);
+            }
+            if (event.key === "Escape") closeOverlay();
+        });
+
+        const theater = document.getElementById("theater");
+        const spots = [document.getElementById("spotA"), document.getElementById("spotB"), document.getElementById("spotC")];
+        theater.addEventListener("mousemove", (event) => {
+            const rect = theater.getBoundingClientRect();
+            const px = ((event.clientX - rect.left) / rect.width) * 100;
+            spots.forEach((spot, index) => {
+                const center = 28 + index * 20;
+                spot.classList.toggle("on", Math.abs(px - center) < 16);
+                spot.style.transform = `translateX(${(px - 50) * 0.35}px)`;
+            });
+        });
+
+        renderWalker();
+    </script>
+</body>
+</html>
