@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex,nofollow">
     <title>shh</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -13,16 +16,60 @@
         }
 
         body {
-            font-family: Arial, sans-serif;
-            background: #0b0b0d;
-            color: #f4f4f4;
+            font-family: Outfit, sans-serif;
+            color: #3d342c;
             min-height: 100vh;
+            background:
+                radial-gradient(circle at 18% 12%, rgba(255, 186, 168, 0.55), transparent 34%),
+                radial-gradient(circle at 82% 8%, rgba(186, 214, 255, 0.5), transparent 32%),
+                radial-gradient(circle at 70% 78%, rgba(255, 214, 140, 0.42), transparent 30%),
+                radial-gradient(circle at 12% 84%, rgba(196, 232, 186, 0.38), transparent 28%),
+                #f4eadc;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.22;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+            mix-blend-mode: multiply;
+            z-index: 50;
+        }
+
+        .blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(48px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .blob-a {
+            width: 280px;
+            height: 280px;
+            background: rgba(196, 140, 214, 0.38);
+            top: 18%;
+            right: 8%;
+        }
+
+        .blob-b {
+            width: 240px;
+            height: 240px;
+            background: rgba(255, 146, 120, 0.28);
+            bottom: 8%;
+            left: 6%;
         }
 
         .hub {
+            position: relative;
+            z-index: 1;
             max-width: 920px;
             margin: 0 auto;
-            padding: 28px 20px 48px;
+            padding: 36px 20px 56px;
         }
 
         .hub-top {
@@ -34,13 +81,21 @@
         }
 
         .hub-top a {
-            color: #f4f4f4;
-            text-decoration: underline;
+            color: #5a4a3e;
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.42);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.55);
         }
 
         .hub h1 {
-            font-size: 1.5rem;
-            font-weight: normal;
+            font-family: Fraunces, Georgia, serif;
+            font-size: clamp(2rem, 5vw, 3.1rem);
+            font-weight: 300;
+            letter-spacing: -0.02em;
         }
 
         .rooms {
@@ -50,43 +105,63 @@
         }
 
         .room-btn {
-            min-height: 120px;
-            border: 1px solid #333;
-            border-radius: 18px;
-            background: #16161a;
+            min-height: 118px;
+            border: 1px solid rgba(255, 255, 255, 0.58);
+            border-radius: 28px;
+            background: rgba(255, 255, 255, 0.34);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
             color: inherit;
             text-align: left;
-            padding: 20px;
+            padding: 22px 24px;
             cursor: pointer;
             font: inherit;
+            box-shadow: 0 12px 40px rgba(90, 60, 40, 0.08);
         }
+
+        .room-btn:nth-child(1) { background: linear-gradient(160deg, rgba(232, 244, 220, 0.55), rgba(255,255,255,0.28)); }
+        .room-btn:nth-child(2) { background: linear-gradient(160deg, rgba(255, 196, 214, 0.5), rgba(255,255,255,0.28)); }
+        .room-btn:nth-child(3) { background: linear-gradient(160deg, rgba(186, 226, 214, 0.5), rgba(255,255,255,0.28)); }
+        .room-btn:nth-child(4) { background: linear-gradient(160deg, rgba(214, 206, 255, 0.48), rgba(255,255,255,0.28)); }
 
         .room-btn:hover,
         .room-btn.active {
-            border-color: #fff;
+            border-color: rgba(255, 255, 255, 0.95);
+            transform: translateY(-2px);
         }
 
         .room-btn span {
             display: block;
-            font-size: 0.85rem;
-            color: #aaa;
-            margin-bottom: 8px;
+            font-size: 0.78rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: rgba(90, 74, 62, 0.62);
+            margin-bottom: 10px;
+        }
+
+        .room-btn strong {
+            font-family: Fraunces, Georgia, serif;
+            font-weight: 300;
+            font-size: 1.45rem;
         }
 
         .stage-wrap {
-            margin-top: 20px;
+            margin-top: 22px;
             min-height: 560px;
-            border: 1px solid #2a2a30;
-            border-radius: 22px;
+            border: 1px solid rgba(255, 255, 255, 0.62);
+            border-radius: 36px;
             overflow: hidden;
-            background: #101014;
+            background: rgba(255, 255, 255, 0.28);
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
             position: relative;
+            box-shadow: 0 24px 60px rgba(90, 60, 40, 0.1);
         }
 
         .scene {
             display: none;
             min-height: 560px;
-            padding: 18px;
+            padding: 22px;
         }
 
         .scene.active {
@@ -102,12 +177,13 @@
         }
 
         .scene-head h2 {
-            font-size: 1.15rem;
-            font-weight: normal;
+            font-family: Fraunces, Georgia, serif;
+            font-size: 1.7rem;
+            font-weight: 300;
         }
 
         .hint {
-            color: #9a9aa2;
+            color: rgba(90, 74, 62, 0.62);
             font-size: 0.9rem;
         }
 
@@ -118,7 +194,7 @@
             border-radius: 16px;
             overflow: hidden;
             background:
-                radial-gradient(circle at 50% 0%, #2a2a38 0%, #101014 55%, #09090b 100%);
+                radial-gradient(circle at 50% 0%, rgba(255,255,255,0.55), rgba(244, 226, 210, 0.35) 55%, rgba(232, 214, 196, 0.4));
             perspective: 900px;
         }
 
@@ -128,7 +204,7 @@
             right: -20%;
             bottom: 0;
             height: 46%;
-            background: linear-gradient(#1b1b22, #0a0a0c);
+            background: linear-gradient(rgba(255,255,255,0.18), rgba(214, 190, 168, 0.35));
             transform: rotateX(62deg);
             transform-origin: bottom;
         }
@@ -158,7 +234,7 @@
             height: 34px;
             margin: 0 auto;
             border-radius: 10px 10px 6px 6px;
-            background: #ff69b4;
+            background: #e7a0b4;
         }
 
         .walker .legs {
@@ -213,7 +289,7 @@
         }
 
         .mirror.near {
-            outline: 3px solid #ff69b4;
+            outline: 3px solid rgba(255, 255, 255, 0.95);
         }
 
         .walk-controls {
@@ -225,28 +301,32 @@
 
         .walk-controls button,
         .mini-btn {
-            border: 1px solid #555;
-            background: #1c1c22;
-            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            background: rgba(255, 255, 255, 0.48);
+            color: #3d342c;
             border-radius: 999px;
             padding: 8px 14px;
             cursor: pointer;
             font: inherit;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
         }
 
         /* Instagram grid */
         .phone {
             width: min(360px, 100%);
             margin: 0 auto;
-            background: #000;
-            border: 8px solid #222;
-            border-radius: 28px;
+            background: rgba(255, 255, 255, 0.38);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            border-radius: 32px;
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
             overflow: hidden;
         }
 
         .ig-bar {
             padding: 12px 14px 8px;
-            border-bottom: 1px solid #222;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.45);
         }
 
         .ig-bar strong {
@@ -256,21 +336,25 @@
         .ig-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 2px;
-            background: #111;
+            gap: 6px;
+            padding: 8px;
+            background: transparent;
         }
 
         .ig-tile {
             aspect-ratio: 1;
             border: 0;
             cursor: pointer;
-            color: #fff;
+            color: #3d342c;
             font: inherit;
-            font-size: 0.72rem;
-            padding: 8px;
+            font-size: 0.78rem;
+            padding: 10px;
             text-align: left;
             display: flex;
             align-items: flex-end;
+            border-radius: 18px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
         }
 
         /* Stage */
@@ -279,7 +363,9 @@
             height: 470px;
             border-radius: 16px;
             overflow: hidden;
-            background: linear-gradient(#1a1020, #09070c 48%, #1a120c);
+            background:
+                radial-gradient(circle at 50% 18%, rgba(255, 214, 160, 0.45), transparent 40%),
+                linear-gradient(180deg, rgba(255,255,255,0.2), rgba(232, 214, 196, 0.45));
         }
 
         .curtain {
@@ -287,7 +373,7 @@
             top: 0;
             bottom: 28%;
             width: 18%;
-            background: repeating-linear-gradient(90deg, #6b1230, #8d1a40 18px, #5a0e28 36px);
+            background: repeating-linear-gradient(90deg, rgba(232, 168, 184, 0.55), rgba(255, 214, 220, 0.35) 18px, rgba(214, 150, 168, 0.5) 36px);
             z-index: 2;
         }
 
@@ -314,14 +400,14 @@
             right: 0;
             bottom: 0;
             height: 34%;
-            background: linear-gradient(#3a2416, #1d120c);
+            background: linear-gradient(rgba(214, 186, 150, 0.55), rgba(196, 164, 128, 0.7));
         }
 
         .prop {
             position: absolute;
             border: 0;
             background: transparent;
-            color: #fff;
+            color: #3d342c;
             cursor: pointer;
             font: inherit;
             z-index: 3;
@@ -376,8 +462,13 @@
             border-radius: 28px;
             padding: 28px 18px 18px;
             background:
-                linear-gradient(180deg, rgba(255,255,255,0.08), transparent 30%),
-                linear-gradient(160deg, #355c7d, #6c5b7b 45%, #c06c84);
+                radial-gradient(circle at 30% 20%, rgba(186, 226, 170, 0.55), transparent 34%),
+                radial-gradient(circle at 78% 42%, rgba(255, 176, 160, 0.5), transparent 32%),
+                radial-gradient(circle at 40% 78%, rgba(170, 190, 255, 0.45), transparent 30%),
+                rgba(255, 255, 255, 0.28);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
         }
 
         .apps {
@@ -389,7 +480,7 @@
         .app-icon {
             border: 0;
             background: transparent;
-            color: #fff;
+            color: #3d342c;
             cursor: pointer;
             font: inherit;
         }
@@ -397,13 +488,16 @@
         .app-icon .glyph {
             width: 58px;
             height: 58px;
-            border-radius: 16px;
+            border-radius: 18px;
             margin: 0 auto 6px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.3rem;
-            background: #111;
+            font-size: 1.05rem;
+            background: rgba(255, 255, 255, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
         }
 
         .app-icon span {
@@ -415,7 +509,9 @@
         .overlay {
             position: absolute;
             inset: 0;
-            background: rgba(0,0,0,0.62);
+            background: rgba(244, 234, 220, 0.45);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
             display: none;
             align-items: center;
             justify-content: center;
@@ -429,26 +525,30 @@
 
         .card {
             width: min(420px, 100%);
-            background: #17171c;
-            border: 1px solid #3a3a44;
-            border-radius: 16px;
-            padding: 18px;
+            background: rgba(255, 255, 255, 0.62);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 28px;
+            padding: 22px;
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
         }
 
         .card h3 {
-            font-size: 1.15rem;
-            font-weight: normal;
+            font-family: Fraunces, Georgia, serif;
+            font-size: 1.45rem;
+            font-weight: 300;
             margin-bottom: 8px;
         }
 
         .card p {
-            color: #d0d0d6;
+            color: #5a4a3e;
             line-height: 1.45;
             margin-bottom: 12px;
         }
 
         .card a {
-            color: #ff9ad0;
+            color: #3d342c;
+            text-decoration: underline;
         }
 
         .card-actions {
@@ -475,6 +575,8 @@
     </style>
 </head>
 <body>
+    <div class="blob blob-a" aria-hidden="true"></div>
+    <div class="blob blob-b" aria-hidden="true"></div>
     <div class="hub">
         <div class="hub-top">
             <h1>secret rooms</h1>
@@ -484,19 +586,19 @@
         <div class="rooms" role="tablist" aria-label="secret rooms">
             <button class="room-btn active" data-room="events" type="button">
                 <span>events</span>
-                walk a house of mirrors
+                <strong>walk a house of mirrors</strong>
             </button>
             <button class="room-btn" data-room="socials" type="button">
                 <span>socials</span>
-                tap the grid
+                <strong>tap the grid</strong>
             </button>
             <button class="room-btn" data-room="talks" type="button">
                 <span>talks / conferences</span>
-                click the stage props
+                <strong>click the stage props</strong>
             </button>
             <button class="room-btn" data-room="features" type="button">
                 <span>online features</span>
-                open the mini apps
+                <strong>open the mini apps</strong>
             </button>
         </div>
 
@@ -540,15 +642,15 @@
                         <div class="hint">grid</div>
                     </div>
                     <div class="ig-grid">
-                        <button class="ig-tile" data-item="linkedin" style="background:#0a66c2;">linkedin</button>
-                        <button class="ig-tile" data-item="substack" style="background:#ff6719;">substack</button>
-                        <button class="ig-tile" data-item="medium" style="background:#222;">medium</button>
-                        <button class="ig-tile" data-item="tiktok" style="background:#111;">tiktok</button>
-                        <button class="ig-tile" data-item="instagram" style="background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af);">instagram</button>
-                        <button class="ig-tile" data-item="mainthing" style="background:#111; color:#fff;">main thing</button>
-                        <button class="ig-tile" data-item="casestudies" style="background:#2a2a30;">case studies</button>
-                        <button class="ig-tile" data-item="blog" style="background:#3d4f3a;">blog</button>
-                        <button class="ig-tile" data-item="corner" style="background:#33415c;">apple maps corner</button>
+                        <button class="ig-tile" data-item="linkedin" style="background:linear-gradient(160deg, rgba(186,214,255,.7), rgba(255,255,255,.35));">linkedin</button>
+                        <button class="ig-tile" data-item="substack" style="background:linear-gradient(160deg, rgba(255,196,168,.7), rgba(255,255,255,.35));">substack</button>
+                        <button class="ig-tile" data-item="medium" style="background:linear-gradient(160deg, rgba(232,244,220,.7), rgba(255,255,255,.35));">medium</button>
+                        <button class="ig-tile" data-item="tiktok" style="background:linear-gradient(160deg, rgba(214,206,255,.7), rgba(255,255,255,.35));">tiktok</button>
+                        <button class="ig-tile" data-item="instagram" style="background:linear-gradient(160deg, rgba(255,186,214,.7), rgba(255,255,255,.35));">instagram</button>
+                        <button class="ig-tile" data-item="mainthing" style="background:linear-gradient(160deg, rgba(186,226,214,.7), rgba(255,255,255,.35));">main thing</button>
+                        <button class="ig-tile" data-item="casestudies" style="background:linear-gradient(160deg, rgba(255,220,170,.7), rgba(255,255,255,.35));">case studies</button>
+                        <button class="ig-tile" data-item="blog" style="background:linear-gradient(160deg, rgba(196,232,186,.7), rgba(255,255,255,.35));">blog</button>
+                        <button class="ig-tile" data-item="corner" style="background:linear-gradient(160deg, rgba(186,214,255,.55), rgba(255,196,214,.4));">apple maps corner</button>
                     </div>
                 </div>
             </section>
@@ -596,35 +698,35 @@
                 <div class="home-screen">
                     <div class="apps">
                         <button class="app-icon" data-item="mainthing-app" type="button">
-                            <span class="glyph" style="background:#111;">mt</span>
+                            <span class="glyph">mt</span>
                             <span>main thing</span>
                         </button>
                         <button class="app-icon" data-item="patterns" type="button">
-                            <span class="glyph" style="background:#2d6a4f;">pat</span>
+                            <span class="glyph">pat</span>
                             <span>patterns</span>
                         </button>
                         <button class="app-icon" data-item="abn" type="button">
-                            <span class="glyph" style="background:#1d3557;">abn</span>
+                            <span class="glyph">abn</span>
                             <span>abn lab</span>
                         </button>
                         <button class="app-icon" data-item="bg" type="button">
-                            <span class="glyph" style="background:#fff; color:#111;">bg</span>
+                            <span class="glyph">bg</span>
                             <span>bg remover</span>
                         </button>
                         <button class="app-icon" data-item="writings" type="button">
-                            <span class="glyph" style="background:#ff6719;">write</span>
+                            <span class="glyph">write</span>
                             <span>writings</span>
                         </button>
                         <button class="app-icon" data-item="features-blog" type="button">
-                            <span class="glyph" style="background:#3d4f3a;">blog</span>
+                            <span class="glyph">blog</span>
                             <span>blog</span>
                         </button>
                         <button class="app-icon" data-item="consumed" type="button">
-                            <span class="glyph" style="background:#111;">eat</span>
+                            <span class="glyph">eat</span>
                             <span>consumed</span>
                         </button>
                         <button class="app-icon" data-item="features-cases" type="button">
-                            <span class="glyph" style="background:#6c5b7b;">win</span>
+                            <span class="glyph">win</span>
                             <span>wins</span>
                         </button>
                     </div>
