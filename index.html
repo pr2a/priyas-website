@@ -114,6 +114,87 @@
             display: none;
         }
 
+        .trophy-collage {
+            width: min(960px, 100%);
+            display: grid;
+            grid-template-columns: 1.35fr 0.95fr 1.05fr;
+            gap: 12px;
+            margin-top: 48px;
+            text-align: left;
+        }
+
+        .trophy-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            min-height: 168px;
+            padding: 20px 22px;
+            border-radius: 18px;
+            color: #1a1a1a;
+            text-decoration: none;
+            transition: transform 0.25s ease, opacity 0.25s ease;
+        }
+
+        .trophy-card:hover {
+            transform: translateY(-4px);
+            opacity: 1;
+        }
+
+        .trophy-card .pill {
+            font-size: 0.75rem;
+            letter-spacing: 0.04em;
+            margin-bottom: 12px;
+            color: rgba(0, 0, 0, 0.55);
+        }
+
+        .trophy-card h2 {
+            font-size: 1.35rem;
+            font-weight: normal;
+            line-height: 1.2;
+            margin-bottom: 8px;
+        }
+
+        .trophy-card p,
+        .trophy-card .stat-caption {
+            font-size: 0.95rem;
+            line-height: 1.45;
+        }
+
+        .trophy-card .stat {
+            font-size: 2rem;
+            line-height: 1;
+            margin: 4px 0 8px;
+        }
+
+        .trophy-card-wide {
+            grid-column: span 2;
+        }
+
+        .trophy-apple {
+            background: linear-gradient(135deg, #f5f5f7 0%, #e8e8ed 45%, #d2d2d7 100%);
+            min-height: 220px;
+        }
+
+        .trophy-niche {
+            background: linear-gradient(135deg, #f7c8d2 0%, #e8d4e7 45%, #c9e2cf 100%);
+        }
+
+        .trophy-galentines {
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 45%, #f3e5f5 100%);
+        }
+
+        .trophy-southbay {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 45%, #ffccbc 100%);
+        }
+
+        .trophy-dinner {
+            background: linear-gradient(135deg, #ebe6df 0%, #ddd5cc 45%, #cfc4b8 100%);
+        }
+
+        .trophy-summit {
+            background: linear-gradient(135deg, #e8f2ff 0%, #d6e8f5 45%, #c5dce8 100%);
+        }
+
         .link-item {
             font-size: 1.2rem;
         }
@@ -277,6 +358,24 @@
                 right: 15px;
                 bottom: 15px;
             }
+
+            .trophy-collage {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .trophy-card-wide {
+                grid-column: span 2;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .trophy-collage {
+                grid-template-columns: 1fr;
+            }
+
+            .trophy-card-wide {
+                grid-column: span 1;
+            }
         }
     </style>
 </head>
@@ -421,8 +520,45 @@
                     <a href="https://mainthing.social" target="_blank">main thing</a>
                 </div>
                 <div class="link-item">
+                    <a href="https://mainthing.social/casestudies" target="_blank">case studies</a>
+                </div>
+                <div class="link-item">
                     background remover <a href="https://www.mainthing.social/transparent-images" target="_blank">site</a>
                 </div>
+            </div>
+
+            <div class="trophy-collage" aria-label="case studies from main thing">
+                <a class="trophy-card trophy-card-wide trophy-apple" href="https://mainthing.social/casestudies" target="_blank">
+                    <span class="pill">Co-hosted · Apple · Union Square</span>
+                    <h2>Creators in Union Square</h2>
+                    <p>6% acceptance rate. “I thought the event was really cool”</p>
+                </a>
+                <a class="trophy-card trophy-niche" href="https://mainthing.social/casestudies" target="_blank">
+                    <span class="pill">Member · main thing</span>
+                    <h2>Beyond one niche</h2>
+                    <div class="stat">+200%</div>
+                    <p class="stat-caption">engagement · 4 brand deals incl. Bloom Nutrition, Spartan Races &amp; VitaHustle</p>
+                </a>
+                <a class="trophy-card trophy-galentines" href="https://mainthing.social/casestudies" target="_blank">
+                    <span class="pill">Co-hosted · Maker’s Market</span>
+                    <h2>Galentine’s with Maker’s Market</h2>
+                    <p>Every attendee posted from the night.</p>
+                </a>
+                <a class="trophy-card trophy-southbay" href="https://mainthing.social/casestudies" target="_blank">
+                    <span class="pill">Hosted · main thing</span>
+                    <h2>The largest meetup in the South Bay</h2>
+                    <p>Many left with long-term friendships.</p>
+                </a>
+                <a class="trophy-card trophy-dinner" href="https://mainthing.social/casestudies" target="_blank">
+                    <span class="pill">Hosted · Palo Alto</span>
+                    <h2>A private dinner in Palo Alto</h2>
+                    <p>650k+ creator at the table.</p>
+                </a>
+                <a class="trophy-card trophy-card-wide trophy-summit" href="https://mainthing.social/casestudies" target="_blank">
+                    <span class="pill">Upcoming · main thing</span>
+                    <h2>Creator Summit, South Bay</h2>
+                    <p>Partners: Seeed Studio, Global AI Campus, and PilotCity. Sponsors: Posana Health and Bloom Nutrition.</p>
+                </a>
             </div>
         </div>
     </div>
